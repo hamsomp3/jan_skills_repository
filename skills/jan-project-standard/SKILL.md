@@ -165,8 +165,10 @@ git remote add origin git@github.com:<tu-usuario>/<repo>.git
 git push -u origin main
 ```
 
-Luego protege `main` y verifica que la CI esté en verde. Detalle en
-[`references/github.md`](references/github.md).
+Luego protege `main` y verifica que la CI esté en verde. Si usas una cuenta personal
+Free (privado), revisa la tabla de límites y activaciones gratuitas
+(Dependabot alerts / security updates, secret scanning) en
+[`references/github.md`](references/github.md#cuenta-personal-free-qué-sí-se-puede-activar-verificado-2026-12-22).
 
 ### Paso 5 · Diagrama de arquitectura (opcional, Archify)
 
