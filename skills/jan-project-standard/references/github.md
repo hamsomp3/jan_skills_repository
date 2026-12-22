@@ -135,6 +135,25 @@ usa `concurrency` para cancelar ejecuciones viejas.
 `.github/dependabot.yml` para `uv` y `github-actions` (semanal, lunes, límite de PRs,
 labels `chore`/`infra` y prefijo `chore`). Ver plantilla.
 
+### Cuenta personal Free: qué sí se puede activar (verificado 2026-12-22)
+
+En un repositorio **privado de una cuenta personal Free**:
+
+| Función | ¿Disponible? | Cómo se comprueba / activa |
+|---|---|---|
+| Dependabot alerts | **Sí, gratis en todos los planes** | `gh api -X PUT repos/<owner>/<repo>/vulnerability-alerts` (HTTP 204); `gh api repos/<owner>/<repo>/dependabot/alerts` |
+| Dependabot security updates | **Sí, gratis** | `gh api -X PUT repos/<owner>/<repo>/automated-security-fixes` (HTTP 204); estado con `gh api repos/<owner>/<repo>/automated-security-fixes` |
+| Secret scanning | **No** sin GitHub Secret Protection (pago; el intento de PATCH da HTTP 422 “not available for this repository”) | Alternativa local: `detect-private-key` de pre-commit + `gitleaks`/`trufflehog` en el hook/CI. En repos públicos es gratis |
+| Private vulnerability reporting | No disponible aquí (PUT devolvió 404) | Añadir `.github/SECURITY.md` con un correo de contacto |
+| Branch protection / rulesets | **No** en privado; la API devuelve 403 pidiendo GitHub Pro | Aceptar el riesgo y documentar PR + CI + squash; no intentar pasar a Pro solo por esto |
+| GitHub Actions | 2.000 min/mes compartidos por todos los repos privados de la cuenta; públicos gratis | Si se agotan no correrá la CI: el gate mínimo es `make check` local. Usar `paths`/`concurrency`, evitar matrices y no depender de Actions para coverage/E2E |
+
+**Consecuencia para el workflow:** añadir `.github/SECURITY.md` aunque no haya private
+vulnerability reporting; activar siempre Dependabot alerts y security updates con los
+dos `PUT` de la tabla; no prometer secret scanning en privado; y documentar si el
+proyecto se queda sin minutos de Actions (el pre-commit y `make check` locals siguen
+siendo obligatorios).
+
 ## Labels declarativas
 
 `.github/labels.yml` es la **fuente única** de etiquetas. El workflow
